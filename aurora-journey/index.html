@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Journey — Find Your Footing Again</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #faf8f4;
+      --bg-card: #f3f0ea;
+      --text: #2a2622;
+      --text-soft: #6b6460;
+      --accent: #7a9e7e;       /* sage green */
+      --accent-dark: #5c8060;
+      --accent-light: #e8f0e9;
+      --border: #e0dbd2;
+      --max-w: 600px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── EMPATHY PARAGRAPH ── */
+    .empathy {
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .empathy p {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── WHAT HAPPENS NEXT ── */
+    .steps {
+      padding: 2.5rem 0;
+    }
+
+    .steps h2 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    .step-text strong {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+
+    .step-text span {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* ── NATASHA ── */
+    .founder {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .founder-photo {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-card);
+      border: 2px solid var(--accent-light);
+      /* Placeholder gradient in case image is missing */
+      background: linear-gradient(135deg, #c9d8c5 0%, #e8ddd0 100%);
+    }
+
+    .founder-text {
+      flex: 1;
+    }
+
+    .founder-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .founder-text p {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    /* ── CTA / FORM ── */
+    .cta-section {
+      padding: 2.5rem 0 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-section h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-section .cta-sub {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin-bottom: 1.75rem;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .form-field input {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .form-field input::placeholder {
+      color: #bab5ae;
+    }
+
+    .submit-btn {
+      margin-top: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      -webkit-appearance: none;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ── UNDER FORM ── */
+    .details-line {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.8;
+      padding: 1rem;
+      background: var(--accent-light);
+      border-radius: 8px;
+    }
+
+    .details-line span {
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #b0aba4;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.55rem;
+      }
+      .founder {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <span class="eyebrow">Aurora Journey</span>
+    <h1>You meant to start. Life got in the way. Let's actually do it this time.</h1>
+  </header>
+
+  <!-- EMPATHY -->
+  <section class="empathy">
+    <p>
+      You started something a while back — with good intentions, real need — and then it quietly drifted away. Not because you didn't care, but because there was no structure, no one holding the space, no clear next step. You still carry the same desire to feel more organised, more grounded, more like yourself. That hasn't gone anywhere. It just needs a different container.
+    </p>
+  </section>
+
+  <!-- WHAT HAPPENS NEXT -->
+  <section class="steps">
+    <h2>What happens next</h2>
+    <ol class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>You join a small group of 8 women</strong>
+          <span>A 10-week guided journey. Not a course. A practice, together.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>You build your own support system</strong>
+          <span>Using tools you already have: voice memos, Notion, ChatGPT. No new apps to learn.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>You leave with something portable</strong>
+          <span>A rhythm, a structure, a way of thinking — that goes wherever you go.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- NATASHA -->
+  <section class="founder">
+    <!-- Replace src with a real photo URL if available -->
+    <img
+      class="founder-photo"
+      src="https://auroranatalia.github.io/aurora-journey/natasha.jpg"
+      alt="Natasha, founder of Aurora Journey"
+      onerror="this.style.display='none'"
+    />
+    <div class="founder-text">
+      <div class="founder-name">Natasha · London</div>
+      <p>"I'm a mother of three, and I built this because I needed it myself — a way to stay whole when life pulls in every direction. I run each group personally, and I keep them small on purpose."</p>
+    </div>
+  </section>
+
+  <!-- CTA / FORM -->
+  <section class="cta-section" id="join">
+    <h2>I want to join the next group</h2>
+    <p class="cta-sub">Leave your name and email and I'll send you the details.</p>
+
+    <form
+      class="signup-form"
+      action="https://formspree.io/f/YOUR_FORM_ID"
+      method="POST"
+    >
+      <div class="form-field">
+        <label for="name">Your name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="First name is fine"
+          required
+          autocomplete="given-name"
+        />
+      </div>
+      <div class="form-field">
+        <label for="email">Your email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+      <button type="submit" class="submit-btn">I want to join →</button>
+    </form>
+
+    <div class="details-line">
+      <span>Next group starts soon.</span>
+      <span>8 women. $150/month. You can leave anytime.</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Aurora Journey &copy; 2026 &middot; London</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
